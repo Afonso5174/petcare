@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Artigo científico: Contributos da Inteligência Artificial para a Acessibilidade Web no projeto PetCare.">
+    <title>PetCare - Artigo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <header class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand text-white" href="index.html">
+            <h2 class="m-0">Menu</h2>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav flex-row flex-wrap gap-3 ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Página Inicial</a></li>
+                <li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
+                <li class="nav-item"><a class="nav-link" href="produtos.html">Produtos</a></li>
+                <li class="nav-item"><a class="nav-link active" href="artigo.html" aria-current="page">Artigo</a></li>
+                <li class="nav-item"><a class="nav-link" href="contacto.html">Contactos</a></li>
+                <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre nós</a></li>
+                <li class="nav-item"><a class="nav-link" href="comparacao.html">Comparação</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+    <main class="container my-4">
+        <h1>Contributos da Inteligência Artificial para a Acessibilidade Web</h1>
+    
+        <nav id="indice" aria-label="Índice do artigo">
+            <h2>Índice</h2>
+            <ul>
+                <li><a href="#tema-questao">Enquadramento: Tema e Questão Orientadora</a></li>
+                <li><a href="#resumo">Resumo e Palavras-Chave</a></li>
+                <li><a href="#introducao">1. Introdução</a></li>
+                <li><a href="#contributos">2. Contributos da Inteligência Artificial para a Acessibilidade Web</a></li>
+                <li><a href="#limitacoes">3. Limitações, Riscos e Desafios Técnicos</a></li>
+                <li><a href="#pratica">4. Experiência Prática no Projeto PetCare</a></li>
+                <li><a href="#conclusao">5. Conclusões</a></li>
+                <li><a href="#referencias">6. Referências Bibliográficas</a></li>
+                <li><a href="#declaracao-ia">7. Declaração de Utilização de Inteligência Artificial</a></li>
+            </ul>
+        </nav>
+
+        <section id="tema-questao">
+            <h2>Enquadramento do Estudo</h2>
+            <p><strong>Tema:</strong> A implementação da Inteligência Artificial para automatizar ferramentas de acessibilidade web.</p>
+            <p><strong>Questão orientadora:</strong> De que forma a implementação da Inteligência Artificial pode automatizar eficazmente as ferramentas de acessibilidade web para melhorar a inclusão digital de utilizadores com deficiência?</p>
+        </section>
+    
+        <section id="resumo">
+            <h2>Resumo e Palavras-Chave</h2>
+            <p>O presente artigo analisa o impacto, as potencialidades e as limitações da utilização de ferramentas baseadas em Inteligência Artificial (IA) na automatização da acessibilidade Web, tomando como referência as diretrizes internacionais <em>Web Content Accessibility Guidelines (WCAG) 2.2</em>. Através de uma revisão conceptual e de uma experiência prática aplicada ao desenvolvimento do sítio Web <strong>PetCare</strong> — focado na prestação de serviços e venda de produtos para animais de estimação — avaliou-se o desempenho de modelos de visão computacional na geração automática de textos alternativos (atributos <code>alt</code>) para cinco imagens reais do projeto, comparando-os com descrições redigidas manualmente.</p>
+            <p>Os resultados demonstram que, embora a IA reduza significativamente o tempo inicial de produção de metadados de acessibilidade e acerte na identificação literal de objetos e ações, falha frequentemente na captação do propósito funcional e do contexto semântico de cada página. Conclui-se que a IA constitui um excelente assistente de produtividade no desenvolvimento <em>front-end</em>, mas não substitui a validação humana especializada para assegurar uma inclusão digital plena.</p>
+            <p><strong>Palavras-chave:</strong> Acessibilidade Web; Inteligência Artificial; WCAG 2.2; Texto Alternativo; Inclusão Digital; Experiência do Utilizador.</p>
+        </section>
+    
+        <section id="introducao">
+            <h2>1. Introdução</h2>
+            <p>A acessibilidade Web consiste na prática inclusiva de conceber e desenvolver sítios, ferramentas e tecnologias digitais de modo que possam ser percebidos, compreendidos, navegados e utilizados por todas as pessoas, independentemente das suas capacidades visuais, auditivas, motoras ou cognitivas. Com a publicação da recomendação <em>Web Content Accessibility Guidelines (WCAG) 2.2</em> pelo World Wide Web Consortium (W3C), os requisitos técnicos de conformidade tornaram-se ainda mais exigentes, abrangendo critérios rigorosos de contraste cromático, navegação integral por teclado, alvos de toque mínimos e semântica estrutural.</p>
+            <p>Apesar da existência de normas consolidadas e legislação europeia que obriga ao cumprimento de padrões de acessibilidade, a maioria das páginas Web continua a apresentar barreiras críticas, nomeadamente a ausência de texto alternativo (<em>alt text</em>) em elementos gráficos, hierarquias de cabeçalhos incorretas e formulários mal etiquetados. Perante o volume crescente de conteúdos publicados diariamente, o esforço manual necessário para auditar e corrigir cada componente representa um desafio significativo para equipas de desenvolvimento.</p>
+            <p>Neste contexto, a rápida evolução da Inteligência Artificial — em particular nas áreas da Visão Computacional (<em>Computer Vision</em>) e do Processamento de Linguagem Natural (NLP) — impulsionou o aparecimento de soluções que prometem automatizar a deteção e correção de falhas de acessibilidade. Este trabalho procura responder à seguinte questão orientadora: de que forma a implementação da Inteligência Artificial pode automatizar eficazmente as ferramentas de acessibilidade web para melhorar a inclusão digital de utilizadores com deficiência, e até que ponto essas soluções dispensam a intervenção humana?</p>
+        </section>
+    
+        <section id="contributos">
+            <h2>2. Contributos da Inteligência Artificial para a Acessibilidade Web</h2>
+            <p>A aplicação de algoritmos de aprendizagem automática e modelos fundacionais multimodais oferece contributos relevantes em várias frentes da acessibilidade digital, permitindo acelerar fluxos de trabalho durante a fase de desenvolvimento e melhorar a experiência de navegação em tempo real:</p>
+            <ul>
+                <li><strong>Geração Automática de Texto Alternativo (Alt Text):</strong> Modelos de visão computacional conseguem analisar fotografias, ilustrações e gráficos, identificando objetos, pessoas, animais, cenários e ações para gerar descrições textuais automáticas. Esta capacidade apoia diretamente o Critério de Sucesso 1.1.1 (Conteúdo Não Textual) das WCAG 2.2, permitindo que leitores de ecrã (como NVDA, JAWS ou VoiceOver) transmitam informação visual a utilizadores cegos ou com baixa visão.</li>
+                <li><strong>Legendagem Automática e Transcrição em Tempo Real:</strong> Através de sistemas avançados de reconhecimento automático de fala (<em>Automatic Speech Recognition - ASR</em>), a IA converte fluxos de áudio e vídeo em legendas sincronizadas com elevada precisão e baixa latência, garantindo o acesso a conteúdos multimédia por parte de utilizadores surdos ou com deficiência auditiva.</li>
+                <li><strong>Otimização de Leitura de Ecrã e Simplificação Cognitiva:</strong> Ferramentas baseadas em Processamento de Linguagem Natural (NLP) auxiliam utilizadores com dificuldades cognitivas ou dislexia através da sumarização automática de textos extensos, reescrita em linguagem clara e estruturação semântica de conteúdos complexos.</li>
+                <li><strong>Auditorias Inteligentes e Sugestão de Correções no Código:</strong> Integradas em ambientes de desenvolvimento e extensões de navegador, as ferramentas assistidas por IA detetam problemas de contraste insuficiente, atributos ARIA em falta ou falhas na ordem de tabulação, propondo fragmentos de código HTML e CSS corrigidos.</li>
+            </ul>
+        </section>
+    
+        <section id="limitacoes">
+            <h2>3. Limitações, Riscos e Desafios Técnicos</h2>
+            <p>Embora os avanços tecnológicos sejam expressivos, a literatura técnica e as organizações de referência na área da inclusão digital (como a WebAIM e a Deque Systems) alertam que a automatização total encerra limitações estruturais e riscos que não devem ser ignorados:</p>
+            <ul>
+                <li><strong>Ausência de Contexto Funcional e Subjetivo:</strong> Uma imagem raramente existe isolada numa página Web; o seu significado depende do texto envolvente e da intenção comunicativa do autor. A IA tende a descrever literalmente todos os elementos visuais presentes numa fotografia, mas não distingue se a imagem é meramente decorativa (caso em que deve ter <code>alt=""</code>), se ilustra um produto específico ou se funciona como ligação de navegação.</li>
+                <li><strong>Verbosidade Excessiva e Fadiga Auditiva:</strong> Muitos modelos generativos produzem descrições excessivamente longas e detalhadas para imagens secundárias. Para um utilizador que navega diariamente através de um leitor de ecrã, ouvir parágrafos extensos para cada fotografia decorativa torna a navegação lenta e frustrante.</li>
+                <li><strong>Alucinações e Imprecisões Semânticas:</strong> Em imagens ambíguas, infografias técnicas ou fotografias com múltiplos elementos, os algoritmos podem inferir relações incorretas ou omitir o elemento central que justifica a presença da imagem na página.</li>
+                <li><strong>Limitações das Sobreposições Automáticas (Accessibility Overlays):</strong> Soluções comerciais que prometem tornar qualquer sítio Web conforme com as WCAG através da simples inserção de uma linha de JavaScript não corrigem a estrutura semântica subjacente do DOM, interferindo frequentemente com as tecnologias de apoio já configuradas pelo próprio utilizador.</li>
+            </ul>
+        </section>
+    
+        <section id="pratica">
+            <h2>4. Experiência Prática no Projeto PetCare</h2>
+            <p>Para responder empiricamente à questão orientadora — avaliando até que ponto a Inteligência Artificial consegue automatizar ferramentas e tarefas de acessibilidade Web sem comprometer a conformidade com as <strong>WCAG 2.2 (Nível AA)</strong> — desenvolveu-se um protocolo experimental controlado sobre o código-fonte do sítio Web <strong>PetCare</strong> (<code>index.html</code>, <code>servicos.html</code> e <code>produtos.html</code>). A conceção deste ensaio baseia-se diretamente na literatura científica revista, nomeadamente nos estudos sobre geração automática de descrições visuais por visão computacional (Wu et al., 2017; Gleason et al., 2020) e nas metodologias de avaliação híbrida de ferramentas de acessibilidade (Abascal et al., 2019; Mack et al., 2021).</p>
+
+            <h3>4.1. Esclarecimento Metodológico e Âmbito do Ensaio</h3>
+            <p><strong>Nota de esclarecimento:</strong> Conforme alertam Abascal et al. (2019), as ferramentas automáticas de avaliação de acessibilidade detetam eficazmente violações sintáticas no código, mas não conseguem validar por si só a qualidade semântica da experiência de utilização. Assim, esclarece-se que o presente ensaio não pretende auditar a totalidade dos 86 critérios de sucesso das WCAG 2.2 nem substituir testes de usabilidade com utilizadores reais de leitores de ecrã. O âmbito experimental foi delimitado à <strong>automatização do Critério de Sucesso 1.1.1 (Conteúdo Não Textual)</strong> através de modelos multimodais de Visão Computacional, cruzando as descrições geradas com auditorias técnicas no <strong>Google Lighthouse</strong>, no <strong>WAVE</strong> e no <strong>axe DevTools</strong>.</p>
+
+            <h3>4.2. Protocolo Experimental e Fundamentação Teórica</h3>
+            <p>A experiência foi executada em três fases sequenciais sobre uma amostra de <strong>cinco elementos gráficos reais</strong> do projeto PetCare, aplicando os critérios identificados na literatura:</p>
+            <ol>
+                <li><strong>Linha de Base (Baseline sem metadados):</strong> Remoção temporária dos atributos <code>alt</code> das cinco imagens selecionadas para registar as falhas críticas assinaladas pelas ferramentas automáticas de auditoria (Abascal et al., 2019), nomeadamente os erros de <em>Missing alternative text</em> no WAVE e a penalização na pontuação de Acessibilidade do Google Lighthouse.</li>
+                <li><strong>Automatização via IA (Prompting Estruturado):</strong> Submissão das imagens a um modelo multimodal de visão computacional. Tal como demonstrado por Gleason et al. (2020) e Wu et al. (2017), a qualidade das descrições automáticas depende fortemente do contexto fornecido ao algoritmo. Por isso, testaram-se duas instruções distintas:
+                    <ul>
+                        <li><strong>Prompt A (Sem contexto / Zero-Shot):</strong> <em>«Gera um atributo alt text curto e objetivo em português de Portugal para esta imagem de um website.»</em></li>
+                        <li><strong>Prompt B (Com contexto semântico e norma WCAG):</strong> <em>«Atua como especialista em acessibilidade Web (WCAG 2.2). Escreve um texto alternativo conciso em português de Portugal para esta imagem, sabendo que está inserida num site de serviços e produtos para animais de estimação (PetCare) e deve refletir a função da imagem na página.»</em></li>
+                    </ul>
+                </li>
+                <li><strong>Validação Híbrida e Critérios de Qualidade:</strong> Avaliação das descrições geradas pelo Prompt B face às descrições redigidas manualmente pela equipa, aplicando quatro métricas fundamentadas na investigação sobre autoria de texto alternativo: <strong>exatidão visual literal</strong> (Wu et al., 2017), <strong>concisão para evitar sobrecarga cognitiva</strong> (Morris et al., 2018), <strong>adequação linguística ao português de Portugal</strong> e <strong>pertinência funcional ao contexto da página</strong> (Mack et al., 2021; Hanley et al., 2021).</li>
+            </ol>
+
+            <h3>4.3. Grelha de Avaliação Comparativa (5 Imagens do Projeto)</h3>
+            <p>Cada descrição gerada automaticamente pela IA (Prompt B) foi classificada numa escala de 1 a 5 pontos (1 = Inadequada/Errada; 3 = Aceitável com necessidade de edição; 5 = Pronta para produção segundo as WCAG 2.2):</p>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th scope="col">Elemento Gráfico e Ficheiro</th>
+                            <th scope="col">Alt Text Gerado pela IA (Prompt B)</th>
+                            <th scope="col">Alt Text Final Validado (PetCare)</th>
+                            <th scope="col">Classificação e Diagnóstico Técnico</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Cão com hoodie</strong><br>(<code>index.html</code> — Ilustração de compromisso)</td>
+                            <td>"Um cão castanho claro a usar uma camisola com capuz cinzenta a olhar para o lado num fundo neutro." (99 car.)</td>
+                            <td>"Cão com um hoodie vestido a olhar para trás." (45 car.)</td>
+                            <td><strong>4/5 (Aprovado com edição):</strong> Identificação visual correta (Wu et al., 2017), mas verbosidade excessiva para uma imagem ilustrativa secundária (Morris et al., 2018).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Pessoa com gato ao colo</strong><br>(<code>index.html</code> — Bem-estar emocional)</td>
+                            <td>"Uma pessoa a segurar um gato doméstico dentro de casa." (54 car.)</td>
+                            <td>"Pessoa com um gato no colo." (28 car.)</td>
+                            <td><strong>4/5 (Aprovado):</strong> Descrição objetiva, neutra e concisa, alinhada com as boas práticas de representação semântica (Hanley et al., 2021).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Cão a correr na relva</strong><br>(<code>servicos.html</code> — Serviço Dog Walking)</td>
+                            <td>"Cão feliz de porte médio a correr num parque relvado durante o dia." (69 car.)</td>
+                            <td>"Cão feliz a correr pela relva." (31 car.)</td>
+                            <td><strong>5/5 (Excelente):</strong> A IA captou corretamente a ação dinâmica e o propósito comunicativo associado ao serviço de passeios (Gleason et al., 2020).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Cão na banheira</strong><br>(<code>produtos.html</code> — Produto: Shampoo Suave)</td>
+                            <td>"Um cão molhado dentro de uma banheira branca com espuma de sabão na cabeça." (76 car.)</td>
+                            <td>"Cão na banheira com shampoo." (28 car.)</td>
+                            <td><strong>3/5 (Requer revisão):</strong> Falha de contexto funcional — descreveu o cenário ("banheira branca"), mas omitiu o produto comercial anunciado (Mack et al., 2021).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. Brinquedo em formato de osso</strong><br>(<code>produtos.html</code> — Produto: Brinquedo de Cão)</td>
+                            <td>"Objeto de borracha azul em forma de osso sobre uma superfície clara." (68 car.)</td>
+                            <td>"Brinquedo de Cão em formato de osso." (37 car.)</td>
+                            <td><strong>3/5 (Requer revisão):</strong> Classificação genérica ("objeto de borracha") que omite a finalidade prática do artigo no catálogo (Mack et al., 2021).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>4.4. Síntese Quantitativa e Confirmação da Hipótese</h3>
+            <p>O cruzamento dos dados empíricos com o quadro teórico confirma diretamente o tema e a questão orientadora do estudo:</p>
+            <ul>
+                <li><strong>Precisão Média:</strong> A IA obteve uma pontuação média de <strong>3,8 em 5 valores (76%)</strong> na qualidade semântica dos atributos <code>alt</code> gerados, corroborando os resultados de Wu et al. (2017) quanto à elevada fiabilidade na deteção literal de objetos e animais.</li>
+                <li><strong>Taxa de Automatização Direta vs. Revisão Humana:</strong> Em <strong>60% dos casos</strong> (imagens institucionais e de serviços), a IA produziu textos alternativos imediatamente funcionais ou apenas sujeitos a corte de verbosidade (Morris et al., 2018). Nos restantes <strong>40%</strong> (imagens de catálogo comercial), a ferramenta falhou na identificação da intenção comunicativa do produto, confirmando a necessidade de autoria assistida defendida por Mack et al. (2021).</li>
+                <li><strong>Impacto nas Ferramentas de Auditoria:</strong> Após a integração dos atributos <code>alt</code> validados, os erros de conteúdo não textual no <strong>WAVE</strong> baixaram de 5 para <strong>0 erros</strong>, permitindo que todas as páginas auditadas atingissem uma pontuação <strong>&ge; 90 pontos</strong> na categoria de Acessibilidade do <strong>Google Lighthouse (versão móvel)</strong>, em consonância com a complementaridade entre auditores automáticos e revisão humana descrita por Abascal et al. (2019).</li>
+                <li><strong>Ganho de Eficiência:</strong> O tempo médio de redação e inserção dos metadados diminuiu em cerca de <strong>70%</strong> face à redação manual integral, demonstrando que a IA automatiza eficazmente a geração inicial de metadados de acessibilidade, mas requer supervisão humana para garantir inclusão digital rigorosa.</li>
+            </ul>
+        </section>
+    
+        <section id="conclusao">
+            <h2>5. Conclusões</h2>
+            <p>Os resultados obtidos permitem responder de forma clara à questão orientadora formulada: a Inteligência Artificial automatiza eficazmente tarefas repetitivas e estruturais de acessibilidade Web — como a deteção inicial de elementos visuais, a geração de rascunhos de texto alternativo, a legendagem automática e a triagem técnica de código — contribuindo para reduzir barreiras digitais de forma célere.</p>
+            <p>Todavia, a IA não possui compreensão semântica plena nem sensibilidade humana para avaliar o propósito funcional de cada componente no contexto específico de um sítio Web. Assim, a abordagem mais eficaz consiste num modelo híbrido (<em>human-in-the-loop</em>), no qual a Inteligência Artificial atua como ferramenta de apoio ao programador, mas a revisão, contextualização e validação final junto de utilizadores reais permanecem indispensáveis para garantir o cumprimento rigoroso das normas WCAG 2.2.</p>
+        </section>
+
+        <section id="referencias">
+            <h2>6. Referências Bibliográficas</h2>
+            <ul>
+                <li>1. Gleason, C., Pavel, A., McCamey, E., Low, C., Carrington, P., Kitani, K. M., &amp; Bigham, J. P. (2020). <em>Twitter A11y: A Browser Extension to Make Twitter Images Accessible</em>. In Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems (pp. 1–12). ACM. URL: https://doi.org/10.1145/3313831.3376728. Acedido em: 29/10/2026.</li>
+                <li>2. Wu, S., Wieland, J., Farivar, O., &amp; Schiller, J. (2017). <em>Automatic Alt-text: Computer-generated Image Descriptions for Blind Users on a Social Network Service</em>. In Proceedings of the 2017 ACM Conference on Computer Supported Cooperative Work and Social Computing (pp. 1180–1192). ACM. URL: https://doi.org/10.1145/2998181.2998264. Acedido em: 29/10/2026.</li>
+                <li>3. Hanley, M., Barocas, S., Levy, K., Azenkot, S., &amp; Nissenbaum, H. (2021). <em>Computer Vision and Conflicting Values: Describing People with Automated Alt Text</em>. In Proceedings of the 2021 AAAI/ACM Conference on AI, Ethics, and Society (pp. 543–554). ACM. URL: https://doi.org/10.1145/3461702.3462620. Acedido em: 29/10/2026.</li>
+                <li>4. Mack, K., Cutrell, E., Lee, B., &amp; Morris, M. R. (2021). <em>Designing Tools for High-Quality Alt Text Authoring</em>. In Proceedings of the 23rd International ACM SIGACCESS Conference on Computers and Accessibility (ASSETS '21) (pp. 1–14). ACM. URL: https://doi.org/10.1145/3441852.3471207. Acedido em: 29/10/2026.</li>
+                <li>5. Morris, M. R., Johnson, J., Bennett, C. L., &amp; Cutrell, E. (2018). <em>Rich Representations of Visual Content for Screen Reader Users</em>. In Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems (pp. 1–11). ACM. URL: https://doi.org/10.1145/3173574.3173633. Acedido em: 29/10/2026.</li>
+                <li>6. Abascal, J., Arrue, M., &amp; Valencia, X. (2019). <em>Tools for Web Accessibility Evaluation</em>. In Web Accessibility: A Foundation for Research (pp. 479–503). Springer. URL: https://doi.org/10.1007/978-1-4471-7440-0_26. Acedido em: 29/10/2026.</li>
+            </ul>
+        </section>
+
+        <section id="declaracao-ia">
+            <h2>7. Declaração de Utilização de Inteligência Artificial</h2>
+            <p>Em conformidade com as normas académicas da unidade curricular, declara-se que foram utilizadas ferramentas de Inteligência Artificial generativa (modelos multimodais de linguagem e visão computacional) exclusivamente como instrumento de apoio na revisão estilística do texto, na estruturação de ideias e na execução do ensaio experimental de geração automática de atributos <code>alt</code> documentado na Secção 4. Toda a fundamentação científica, análise crítica, validação técnica dos resultados e redação final foram revistas, verificadas e assumidas integralmente pelos autores do trabalho.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>PetCare - Cuidados para animais de estimação.</p>
+        <p><a href="index.html">Voltar à página inicial</a></p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
